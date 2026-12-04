@@ -642,7 +642,7 @@ settings:
     id: checkB-col
     title: Checkbox color
     title.de: Ankreuzfeld - Farbe
-    description: "- [X] text"
+    description: "- [X] text, stops: 40, 150, 230"
     type: variable-number-slider
     default: 0
     min: 0
@@ -1101,8 +1101,9 @@ body {
     --light-yellow: hsla(var(--dune-yellow), 80%, 70%);
 
     --callout-bg-r: hsl(0deg 80% 70% / 20%);
-    --callout-bg-g: hsl(90deg 80% 70% / 20%);
-    --callout-bg-b: hsl(214deg 80% 80%/ 20%);
+    --callout-bg-g: hsl(120deg 80% 40% / 20%);
+    --callout-bg-b: hsl(220deg 80% 70% / 20%);
+    --callout-bg-m: hsl(0deg 0% 60% / 20%);
 
     --bases-cards-shadow-hover: 0 0 0 1px darkgray;
     --hr-stars: rgb(237, 188, 52);
@@ -1184,7 +1185,6 @@ body.theme-light {
     --callout-title-g: hsl(var(--dune-green), 60%, 45%);
     --callout-title-b: hsl(var(--dune-blue), 60%, 55%);
     --callout-title-m: hsl(var(--dune-red), 0%, 45%);
-    --callout-bg-m: hsl(0deg 0% 0% / 10%);
 
     --hl-mark-red: hsl(var(--dune-red), 60%, 70%);
     --hl-mark-green: hsl(var(--dune-green), 60%, 70%);
@@ -1250,7 +1250,6 @@ body.theme-dark {
     --callout-title-g: hsl(var(--dune-green), 60%, 40%);
     --callout-title-b: hsl(var(--dune-blue), 60%, 60%);
     --callout-title-m: hsl(var(--dune-red), 0%, 50%);
-    --callout-bg-m: hsl(0deg 0% 0% / 20%);
 
     --hl-mark-red: var(--callout-title-r);
     --hl-mark-green: var(--callout-title-g);
@@ -1334,7 +1333,7 @@ body.theme-dark {
 
     --btn-col: var(--dark-tone);
     --prefs-shadow: transparent;
-    --header-cco: 190 20%;
+    --header-cco: 200 35%;
 }
 
 .theme-light.col-mod-b {
@@ -1737,7 +1736,7 @@ body:not(.show-tab-name) .workspace-tab-header:not(.is-active, :hover) .workspac
     font-weight: bold;
 }
 
-.workspace-split:not(.mod-root) .workspace-tab-header.tappable.is-active {
+body:not(.slim-bars) .workspace-split:not(.mod-root) .workspace-tab-header.tappable.is-active {
     margin: auto;
 }
 
@@ -1912,10 +1911,17 @@ Main wind
 ----------------------------------------------------------------*/
 
 /* Linux & Win */
-.is-hidden-frameless.mod-windows .titlebar-button-container,
-.is-hidden-frameless.mod-linux .titlebar-button-container {
-    pointer-events: auto;
+body:not(.slim-bars) .titlebar-button-container.mod-right {
     height: var(--slim-bar);
+}
+
+.sidebar-toggle-button:is(.mod-left) {
+    background: var(--titlebar-background);
+    height: 40px;
+}
+
+body.is-focused .workspace-tab-header-container .workspace-tab-header.mod-right {
+    padding: 2px 4px;
 }
 
 .is-hidden-frameless.mod-windows:not(.is-fullscreen).is-focused .titlebar-button-container.mod-right,
